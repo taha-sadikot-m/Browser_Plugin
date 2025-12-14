@@ -1,0 +1,206 @@
+/* Content script styles - Injected into web pages */
+
+/* Notification styles */
+.smart-form-filler-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 15px 20px;
+  background: #28a745;
+  color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 999999;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  animation: sff-slideInRight 0.3s ease;
+}
+
+.smart-form-filler-notification.error {
+  background: #dc3545;
+}
+
+.smart-form-filler-notification.info {
+  background: #007bff;
+}
+
+/* Filled field highlight */
+.smart-form-filler-filled {
+  transition: all 0.3s ease !important;
+  background-color: #e7f5e7 !important;
+  border-color: #28a745 !important;
+}
+
+/* Loading indicator */
+.smart-form-filler-loading {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 20px 30px;
+  border-radius: 8px;
+  z-index: 999999;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+}
+
+.smart-form-filler-spinner {
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid white;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  animation: sff-spin 1s linear infinite;
+  margin: 0 auto 10px;
+}
+
+/* Animations */
+@keyframes sff-slideInRight {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes sff-slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+}
+
+@keyframes sff-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Confirmation dialog */
+.smart-form-filler-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  z-index: 999999;
+  max-width: 400px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.smart-form-filler-dialog h3 {
+  margin: 0 0 15px 0;
+  font-size: 20px;
+  color: #333;
+}
+
+.smart-form-filler-dialog p {
+  margin: 0 0 20px 0;
+  color: #666;
+  line-height: 1.6;
+}
+
+.smart-form-filler-dialog-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.smart-form-filler-dialog-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.smart-form-filler-dialog-button.primary {
+  background: #667eea;
+  color: white;
+}
+
+.smart-form-filler-dialog-button.primary:hover {
+  background: #5568d3;
+}
+
+.smart-form-filler-dialog-button.secondary {
+  background: #e9ecef;
+  color: #333;
+}
+
+.smart-form-filler-dialog-button.secondary:hover {
+  background: #d3d6d9;
+}
+
+/* Overlay */
+.smart-form-filler-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999998;
+  animation: sff-fadeIn 0.3s ease;
+}
+
+@keyframes sff-fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Field indicator badge */
+.smart-form-filler-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #28a745;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Tooltip */
+.smart-form-filler-tooltip {
+  position: absolute;
+  background: #333;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 999999;
+  pointer-events: none;
+  animation: sff-fadeIn 0.2s ease;
+}
+
+.smart-form-filler-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #333;
+}

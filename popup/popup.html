@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Form Filler</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎯 Smart Form Filler</h1>
+      <p class="subtitle">Save your details once, fill forms instantly</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="personal">Personal</button>
+      <button class="tab-btn" data-tab="professional">Professional</button>
+      <button class="tab-btn" data-tab="documents">Documents</button>
+      <button class="tab-btn" data-tab="settings">Settings</button>
+    </div>
+
+    <div class="tab-content active" id="personal-tab">
+      <div class="form-group">
+        <label for="firstName">First Name *</label>
+        <input type="text" id="firstName" placeholder="John" required>
+      </div>
+
+      <div class="form-group">
+        <label for="lastName">Last Name *</label>
+        <input type="text" id="lastName" placeholder="Doe" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" placeholder="john.doe@example.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number *</label>
+        <div class="phone-group">
+          <select id="countryCode" class="country-code">
+            <option value="+1">🇺🇸 +1</option>
+            <option value="+44">🇬🇧 +44</option>
+            <option value="+91">🇮🇳 +91</option>
+            <option value="+61">🇦🇺 +61</option>
+            <option value="+81">🇯🇵 +81</option>
+            <option value="+86">🇨🇳 +86</option>
+            <option value="+49">🇩🇪 +49</option>
+            <option value="+33">🇫🇷 +33</option>
+            <option value="+39">🇮🇹 +39</option>
+            <option value="+34">🇪🇸 +34</option>
+          </select>
+          <input type="tel" id="phone" placeholder="1234567890">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="dateOfBirth">Date of Birth</label>
+        <input type="date" id="dateOfBirth">
+      </div>
+
+      <div class="form-group">
+        <label for="address">Street Address</label>
+        <input type="text" id="address" placeholder="123 Main St">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="city">City</label>
+          <input type="text" id="city" placeholder="New York">
+        </div>
+        <div class="form-group">
+          <label for="state">State/Province</label>
+          <input type="text" id="state" placeholder="NY">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="zipCode">Zip/Postal Code</label>
+          <input type="text" id="zipCode" placeholder="10001">
+        </div>
+        <div class="form-group">
+          <label for="country">Country</label>
+          <select id="country">
+            <option value="United States">United States</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="Canada">Canada</option>
+            <option value="India">India</option>
+            <option value="Australia">Australia</option>
+            <option value="Germany">Germany</option>
+            <option value="France">France</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="professional-tab">
+      <div class="form-group">
+        <label for="currentPosition">Current Position</label>
+        <input type="text" id="currentPosition" placeholder="Software Engineer">
+      </div>
+
+      <div class="form-group">
+        <label for="currentCompany">Current Company</label>
+        <input type="text" id="currentCompany" placeholder="Tech Corp">
+      </div>
+
+      <div class="form-group">
+        <label for="yearsExperience">Years of Experience</label>
+        <input type="number" id="yearsExperience" placeholder="5" min="0">
+      </div>
+
+      <div class="form-group">
+        <label for="expectedSalary">Expected Salary</label>
+        <input type="text" id="expectedSalary" placeholder="100000">
+      </div>
+
+      <div class="form-group">
+        <label for="education">Highest Education</label>
+        <select id="education">
+          <option value="">Select...</option>
+          <option value="High School">High School</option>
+          <option value="Associate Degree">Associate Degree</option>
+          <option value="Bachelor's Degree">Bachelor's Degree</option>
+          <option value="Master's Degree">Master's Degree</option>
+          <option value="PhD">PhD</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="university">University/Institution</label>
+        <input type="text" id="university" placeholder="MIT">
+      </div>
+
+      <div class="form-group">
+        <label for="graduationYear">Graduation Year</label>
+        <input type="number" id="graduationYear" placeholder="2020" min="1950" max="2030">
+      </div>
+
+      <div class="form-group">
+        <label for="skills">Skills (comma-separated)</label>
+        <textarea id="skills" rows="3" placeholder="JavaScript, Python, React, Node.js"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="linkedin">LinkedIn Profile</label>
+        <input type="url" id="linkedin" placeholder="https://linkedin.com/in/johndoe">
+      </div>
+
+      <div class="form-group">
+        <label for="github">GitHub Profile</label>
+        <input type="url" id="github" placeholder="https://github.com/johndoe">
+      </div>
+
+      <div class="form-group">
+        <label for="portfolio">Portfolio Website</label>
+        <input type="url" id="portfolio" placeholder="https://johndoe.com">
+      </div>
+    </div>
+
+    <div class="tab-content" id="documents-tab">
+      <div class="form-group">
+        <label for="resumeUrl">Resume URL</label>
+        <input type="url" id="resumeUrl" placeholder="https://drive.google.com/resume.pdf">
+        <small>Upload your resume to cloud storage and paste the link</small>
+      </div>
+
+      <div class="form-group">
+        <label for="coverLetter">Cover Letter Template</label>
+        <textarea id="coverLetter" rows="8" placeholder="Dear Hiring Manager,
+
+I am writing to express my interest in..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="bio">Professional Bio</label>
+        <textarea id="bio" rows="5" placeholder="Experienced software engineer with a passion for..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="references">References</label>
+        <textarea id="references" rows="4" placeholder="Available upon request"></textarea>
+      </div>
+    </div>
+
+    <div class="tab-content" id="settings-tab">
+      <div class="settings-section">
+        <h3>Auto-Fill Settings</h3>
+        
+        <div class="setting-item">
+          <label>
+            <input type="checkbox" id="autoFillEnabled" checked>
+            <span>Enable Auto-Fill</span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <label>
+            <input type="checkbox" id="showConfirmation" checked>
+            <span>Show confirmation before filling</span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <label>
+            <input type="checkbox" id="fillOptionalFields" checked>
+            <span>Fill optional fields</span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <label>
+            <input type="checkbox" id="highlightFields" checked>
+            <span>Highlight filled fields</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>Data Management</h3>
+        
+        <button class="btn btn-secondary" id="exportBtn">
+          📤 Export Data
+        </button>
+        
+        <button class="btn btn-secondary" id="importBtn">
+          📥 Import Data
+        </button>
+        <input type="file" id="importFile" accept=".json" style="display: none;">
+        
+        <button class="btn btn-danger" id="clearBtn">
+          🗑️ Clear All Data
+        </button>
+      </div>
+
+      <div class="settings-section">
+        <h3>About</h3>
+        <p class="version">Version 1.0.0</p>
+        <p class="info">Smart Form Filler intelligently detects and fills job application forms with your saved information.</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="saveBtn">💾 Save Data</button>
+      <button class="btn btn-success" id="fillBtn">✨ Fill Form</button>
+    </div>
+
+    <div class="status" id="status"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
